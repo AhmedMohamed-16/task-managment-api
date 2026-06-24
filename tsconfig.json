@@ -14,7 +14,8 @@
       "@model": ["./src/api/model/index"],
       "@model/*": ["./src/api/model/*"],
       "@utils": ["./src/utils/index"],
-      "@utils/*": ["./src/utils/*"]
+      "@utils/*": ["./src/utils/*"],
+      "@middlewares/*": ["./src/middlewares/*"],
     }
   },
   "include": ["src/**/*"]

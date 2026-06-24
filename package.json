@@ -7,12 +7,12 @@
   "scripts": {
     "clean": "rm -rf dist",
     "type-check": "tsc --noEmit",
-    "lint": "eslint src/ --ext .ts",
-    "dev": "tsx watch src/index.ts",
+    "lint": "eslint src",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "npm run clean && esbuild src/index.ts --bundle --platform=node --format=cjs --minify --sourcemap --outfile=dist/index.js",
-    "start": "node dist/index.js"
+    "start": "node --env-file=.env dist/index.js"
   },
- "keywords": [
+  "keywords": [
     "typescript",
     "express",
     "esbuild",
@@ -21,11 +21,18 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "cors": "^2.8.6",
     "env": "^0.0.2",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
+    "morgan": "^1.11.0",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.0",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^22.0.0",
     "@typescript-eslint/eslint-plugin": "^8.36.0",
     "@typescript-eslint/parser": "^8.36.0",
