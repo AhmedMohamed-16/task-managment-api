@@ -1,8 +1,8 @@
-import cors from "cors";
-import { AppError } from "@utils/app-error.util";
+import cors from 'cors';
+import { AppError } from '@utils/app-error.util';
 
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
-  .split(",")
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
@@ -18,11 +18,11 @@ const corsOptions: cors.CorsOptions = {
       return cb(null, true);
     }
 
-    return cb(new AppError("CORS policy: Origin not allowed", 403));
+    return cb(new AppError('CORS policy: Origin not allowed', 403));
   },
   credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 };
 
 export const corsMiddleware = cors(corsOptions);

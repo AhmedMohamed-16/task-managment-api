@@ -1,5 +1,5 @@
-import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 
 // rate limiter عام لكل الـ API
 // ⚠️ لو السيرفر شغال على أكتر من instance (PM2 cluster / containers)،
@@ -10,7 +10,7 @@ const limiter = rateLimit({
   max: 100, // حد أقصى 100 طلب لكل IP لكل نافذة
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Too many requests from this IP, please try again later." },
+  message: { error: 'Too many requests from this IP, please try again later.' }
 });
 
 // limiter أصرم، جاهز تستخدمه لاحقًا على routes حساسة (login/register)
@@ -19,7 +19,7 @@ export const authLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: "Too many login attempts, please try again later." },
+  message: { error: 'Too many login attempts, please try again later.' }
 });
 
 const securityMiddleware = [helmet(), limiter];

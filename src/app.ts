@@ -5,6 +5,8 @@ import requestLogger from '@middlewares/log_requests';
 import { errorHandler } from '@middlewares/error_middleware';
 import { AppError } from '@utils/app-error.util';
 // import { userRouter } from './api/routes/users_route';
+import { authRouter } from '@routes/auth.routes';
+import { requireAuth } from '@middlewares/auth.middleware';
 
 export function createApp() {
   const app = express();
@@ -24,7 +26,9 @@ export function createApp() {
     res.status(200).json({ status: 'ok' });
   });
 
-  // app.use('/api/user', userRouter);
+  app.use('/api/auth', authRouter);
+
+  // app.use('/api/user',requireAuth, userRouter);
 
   // 404 — بدون path string، عشان متطابقة مع Express 5 path-to-regexp الجديدة
   app.use((req, _res, next) => {

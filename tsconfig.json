@@ -11,12 +11,14 @@
     "sourceMap": true,
     "paths": {
       "@src/*": ["./src/*"],
-      "@model": ["./src/api/model/index"],
-      "@model/*": ["./src/api/model/*"],
+      "@models": ["./src/models/index"],
+      "@models/*": ["./src/models/*"],
       "@utils": ["./src/utils/index"],
       "@utils/*": ["./src/utils/*"],
       "@middlewares/*": ["./src/middlewares/*"],
-    }
+      "@routes/*": ["./src/routes/*"]
+    },
+    "types": ["node"]
   },
   "include": ["src/**/*"]
 }

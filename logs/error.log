@@ -1,0 +1,24 @@
+25-06-2026 03:17:06 | [ERROR] | Unable to start server: database "task_managment" does not exist 
+Stack: SequelizeConnectionError: database "task_managment" does not exist
+    at Client._connectionCallback (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\sequelize\src\dialects\postgres\connection-manager.js:196:24)
+    at Client._handleErrorWhileConnecting (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\client.js:403:19)
+    at Client._handleErrorMessage (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\client.js:423:19)
+    at Connection.emit (node:events:508:28)
+    at C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\connection.js:136:12
+    at Parser.parse (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg-protocol\src\parser.ts:106:9)
+    at Socket.<anonymous> (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg-protocol\src\index.ts:7:48)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+25-06-2026 03:20:51 | [ERROR] | Unable to start server: database "task_management" does not exist 
+Stack: SequelizeConnectionError: database "task_management" does not exist
+    at Client._connectionCallback (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\sequelize\src\dialects\postgres\connection-manager.js:196:24)
+    at Client._handleErrorWhileConnecting (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\client.js:403:19)
+    at Client._handleErrorMessage (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\client.js:423:19)
+    at Connection.emit (node:events:508:28)
+    at C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg\lib\connection.js:136:12
+    at Parser.parse (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg-protocol\src\parser.ts:106:9)
+    at Socket.<anonymous> (C:\Users\EGYPT_LAPTOP\Desktop\nodejsTask\node_modules\pg-protocol\src\index.ts:7:48)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
