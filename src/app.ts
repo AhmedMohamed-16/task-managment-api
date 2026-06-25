@@ -7,6 +7,9 @@ import { AppError } from '@utils/app-error.util';
 // import { userRouter } from './api/routes/users_route';
 import { authRouter } from '@routes/auth.routes';
 import { requireAuth } from '@middlewares/auth.middleware';
+import '@models';
+import projectRouter from '@routes/project.routes';
+import { setupSwagger } from '@config/swagger';
 
 export function createApp() {
   const app = express();
@@ -26,9 +29,11 @@ export function createApp() {
     res.status(200).json({ status: 'ok' });
   });
 
-  app.use('/api/auth', authRouter);
+  // API Documentation — available at /api-docs
+  setupSwagger(app);
 
-  // app.use('/api/user',requireAuth, userRouter);
+  app.use('/api/auth', authRouter);
+  app.use('/api/projects', projectRouter);
 
   // 404 — بدون path string، عشان متطابقة مع Express 5 path-to-regexp الجديدة
   app.use((req, _res, next) => {

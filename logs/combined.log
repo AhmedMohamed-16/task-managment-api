@@ -26,3 +26,57 @@ Stack: SequelizeConnectionError: database "task_management" does not exist
     at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
 25-06-2026 03:21:12 | [INFO] | Database connection established successfully.
 25-06-2026 03:21:12 | [INFO] | Server running on port 3000 in [] mode
+25-06-2026 16:06:54 | [INFO] | Database connection established successfully.
+25-06-2026 16:06:54 | [INFO] | Server running on port 3000 in [] mode
+25-06-2026 16:07:45 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 16:07:45 | [INFO] | Database connection established successfully.
+25-06-2026 16:07:45 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 16:36:07 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 16:36:07 | [INFO] | Database connection established successfully.
+25-06-2026 16:36:07 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:38:00 | [HTTP] | [0mGET /health [36m304[0m 4.007 ms - -[0m
+25-06-2026 17:38:00 | [HTTP] | [0mGET /favicon.ico [33m404[0m 3.827 ms - 1210[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs [36m301[0m 2.488 ms - 158[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs/ [32m200[0m 1.957 ms - 3232[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs/swagger-ui-init.js [32m200[0m 0.461 ms - 39583[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs/swagger-ui.css [32m200[0m 11.352 ms - 178977[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs/swagger-ui-standalone-preset.js [32m200[0m 10.509 ms - 256694[0m
+25-06-2026 17:38:29 | [HTTP] | [0mGET /api-docs/swagger-ui-bundle.js [32m200[0m 10.508 ms - 1537593[0m
+25-06-2026 17:38:30 | [HTTP] | [0mGET /api-docs/favicon-32x32.png [32m200[0m 2.348 ms - 628[0m
+25-06-2026 17:39:56 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 17:39:56 | [INFO] | Database connection established successfully.
+25-06-2026 17:39:56 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:40:00 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 17:40:00 | [INFO] | Database connection established successfully.
+25-06-2026 17:40:00 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:40:08 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 17:40:08 | [INFO] | Database connection established successfully.
+25-06-2026 17:40:08 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:40:14 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 17:40:14 | [INFO] | Database connection established successfully.
+25-06-2026 17:40:14 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:40:16 | [DEBUG] | Executing (default): SELECT 1+1 AS result
+25-06-2026 17:40:16 | [INFO] | Database connection established successfully.
+25-06-2026 17:40:16 | [INFO] | Server running on port 3000 in [development] mode
+25-06-2026 17:40:42 | [HTTP] | [0mGET /health [36m304[0m 5.440 ms - -[0m
+25-06-2026 17:41:22 | [HTTP] | [0mPOST /api/auth/register [33m400[0m 3.796 ms - 1257[0m
+25-06-2026 17:41:50 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."email" = 'ahmed@example.com';
+25-06-2026 17:41:50 | [HTTP] | [0mPOST /api/auth/register [33m409[0m 77.083 ms - 352[0m
+25-06-2026 17:42:07 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."email" = 'ahmedm@example.com';
+25-06-2026 17:42:07 | [DEBUG] | Executing (default): INSERT INTO "users" ("id","name","email","password","createdAt","updatedAt") VALUES (DEFAULT,$1,$2,$3,$4,$5) RETURNING "id","name","email","password","createdAt","updatedAt";
+25-06-2026 17:42:07 | [HTTP] | [0mPOST /api/auth/register [32m201[0m 494.907 ms - 297[0m
+25-06-2026 17:42:58 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."id" = 2;
+25-06-2026 17:42:58 | [DEBUG] | Executing (default): SELECT count(*) AS "count" FROM "projects" AS "Project" WHERE "Project"."ownerId" = 2;
+25-06-2026 17:42:58 | [DEBUG] | Executing (default): SELECT "id", "title", "description", "status", "ownerId", "createdAt", "updatedAt" FROM "projects" AS "Project" WHERE "Project"."ownerId" = 2 ORDER BY "Project"."createdAt" DESC LIMIT 10 OFFSET 0;
+25-06-2026 17:42:58 | [HTTP] | [0mGET /api/projects?page=1&limit=10&order=desc [32m200[0m 99.568 ms - 70[0m
+25-06-2026 17:43:12 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."id" = 2;
+25-06-2026 17:43:12 | [DEBUG] | Executing (default): INSERT INTO "projects" ("id","title","status","ownerId","createdAt","updatedAt") VALUES (DEFAULT,$1,$2,$3,$4,$5) RETURNING "id","title","description","status","ownerId","createdAt","updatedAt";
+25-06-2026 17:43:12 | [HTTP] | [0mPOST /api/projects [32m201[0m 76.645 ms - 169[0m
+25-06-2026 17:44:00 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."id" = 2;
+25-06-2026 17:44:00 | [DEBUG] | Executing (default): SELECT count(*) AS "count" FROM "projects" AS "Project" WHERE "Project"."ownerId" = 2;
+25-06-2026 17:44:00 | [DEBUG] | Executing (default): SELECT "id", "title", "description", "status", "ownerId", "createdAt", "updatedAt" FROM "projects" AS "Project" WHERE "Project"."ownerId" = 2 ORDER BY "Project"."createdAt" DESC LIMIT 10 OFFSET 0;
+25-06-2026 17:44:00 | [HTTP] | [0mGET /api/projects?page=1&limit=10&order=desc [32m200[0m 72.969 ms - 230[0m
+25-06-2026 17:44:24 | [DEBUG] | Executing (default): SELECT "id", "name", "email", "createdAt", "updatedAt" FROM "users" AS "User" WHERE "User"."id" = 2;
+25-06-2026 17:44:24 | [DEBUG] | Executing (default): SELECT "id", "title", "description", "status", "ownerId", "createdAt", "updatedAt" FROM "projects" AS "Project" WHERE "Project"."id" = 2;
+25-06-2026 17:44:24 | [DEBUG] | Executing (default): DELETE FROM "projects" WHERE "id" = 2
+25-06-2026 17:44:24 | [HTTP] | [0mDELETE /api/projects/2 [32m204[0m 189.451 ms - -[0m

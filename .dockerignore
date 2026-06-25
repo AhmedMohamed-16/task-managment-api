@@ -1,0 +1,33 @@
+# Dependencies — will be installed fresh inside the builder stage
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs
+logs/
+*.log
+
+# Git history
+.git/
+.gitignore
+
+# Environment files — injected via docker-compose env_file / runtime secrets
+# Never bake secrets into an image
+.env
+.env.*
+!.env.example
+
+# Editor / OS artifacts
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Test & CI artifacts
+coverage/
+.nyc_output/
+
+# TypeScript source maps (only needed in dev)
+*.js.map

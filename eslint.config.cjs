@@ -1,37 +1,53 @@
 const tsPlugin = require('@typescript-eslint/eslint-plugin');
 const tsParser = require('@typescript-eslint/parser');
 const js = require('@eslint/js');
+const globals = require('globals');
 
 module.exports = [
-  // دمج الإعدادات الموصى بها للجافاسكريبت
   js.configs.recommended,
+
   {
-    // تحديد الملفات التي سيتم فحصها (بديل الـ --ext)
     files: ['src/**/*.ts'],
     languageOptions: {
       parser: tsParser,
       ecmaVersion: 'latest',
-      sourceType: 'commonjs', // 🟢 متوافق مع نظامك
+      sourceType: 'commonjs',
       globals: {
-        process: 'readonly',
-        console: 'readonly',
-        __dirname: 'readonly'
-      }
+        ...globals.node,
+      },
     },
     plugins: {
-      '@typescript-eslint': tsPlugin
+      '@typescript-eslint': tsPlugin,
     },
     rules: {
-      ...tsPlugin.configs.recommended.rules, // دمج قواعد التايب سكريبت
-      'semi': ['error', 'always'],
-      'quotes': ['error', 'single'],
+      ...tsPlugin.configs.recommended.rules,
+      semi: ['error', 'always'],
+      quotes: ['error', 'single'],
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': ['warn'],
-      'comma-dangle': ['error', 'never']
-    }
+      'comma-dangle': ['error', 'never'],
+      // 🟢 جديد: امنع تعارض no-redeclare مع Fetch API globals (Request/Response/Headers/fetch)
+      // اللي مكتبة globals.node بقت تضيفها بسبب Node 18+. الـ TS compiler نفسه كافي لمسك
+      // أي تعارض أسماء حقيقي، فمفيش حاجة هتفوتنا بإيقاف الفحص ده.
+      'no-redeclare': ['error', { builtinGlobals: false }],
+    },
   },
+
   {
-    // الملفات والمجلدات التي يتم تجاهلها (Ignore Patterns)
-    ignores: ['dist/**', 'node_modules/**', 'build.js']
-  }
+    files: ['src/**/*.js', '.sequelizerc'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      globals: {
+        ...globals.node,
+      },
+    },
+    rules: {
+      'comma-dangle': ['error', 'never'],
+    },
+  },
+
+  {
+    ignores: ['dist/**', 'node_modules/**', 'build.js'],
+  },
 ];

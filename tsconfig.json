@@ -16,7 +16,10 @@
       "@utils": ["./src/utils/index"],
       "@utils/*": ["./src/utils/*"],
       "@middlewares/*": ["./src/middlewares/*"],
-      "@routes/*": ["./src/routes/*"]
+      "@routes/*": ["./src/routes/*"],
+      "@validators/*": ["./src/validators/*"],
+      "@controllers/*": ["./src/controllers/*"],
+      "@config/*": ["./src/config/*"]
     },
     "types": ["node"]
   },
